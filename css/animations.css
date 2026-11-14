@@ -1,0 +1,192 @@
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+
+/* 1. Logo Sheen Sweep */
+@keyframes logoShine {
+  0% { transform: translate(-100%, -100%) rotate(25deg); }
+  20%, 100% { transform: translate(150%, 150%) rotate(25deg); }
+}
+
+/* 2. Beacon Pulse */
+@keyframes beaconPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* 3. Radar Sweep */
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 4. Audio Equalizer Bounce */
+@keyframes eqBounce {
+  0% { height: 15%; }
+  50% { height: 85%; }
+  100% { height: 35%; }
+}
+
+/* 5. Infinite Testimonial Marquee */
+@keyframes marqueeRoll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 1rem)); }
+}
+
+/* 6. Gentle Floating */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.floating-element {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* 7. Subtle Breathing Glow */
+@keyframes glowBreath {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(6, 182, 212, 0.45);
+  }
+}
+
+.glow-breathing {
+  animation: glowBreath 4s infinite ease-in-out;
+}
+
+/* 8. Laser Stream */
+@keyframes laserFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+
+/* 9. Holographic Sheen */
+@keyframes holoShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 10. Cyber Glitch Effect on Hover */
+@keyframes glitchSkew {
+  0% { transform: none; }
+  20% { transform: skewX(-3deg) skewY(1deg); }
+  40% { transform: skewX(3deg) skewY(-1deg); }
+  60% { transform: skewX(-2deg); }
+  80% { transform: skewX(1deg); }
+  100% { transform: none; }
+}
+
+.glitch-hover:hover {
+  animation: glitchSkew 0.4s ease forwards;
+}
+
+/* --------------------------------------------------------------------------
+   SCROLL REVEAL UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.reveal-left {
+  transform: translateX(-40px);
+}
+
+.reveal-on-scroll.reveal-right {
+  transform: translateX(40px);
+}
+
+.reveal-on-scroll.reveal-scale {
+  transform: scale(0.92);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translate(0) scale(1);
+}
+
+/* Stagger Delays */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+.delay-600 { transition-delay: 0.6s; }
+
+/* --------------------------------------------------------------------------
+   INTERACTIVE TOAST NOTIFICATION
+   -------------------------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-glass-heavy);
+  backdrop-filter: var(--blur-card);
+  -webkit-backdrop-filter: var(--blur-card);
+  border: 1px solid var(--border-glow);
+  color: var(--text-primary);
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), var(--shadow-glow);
+  transform: translateY(20px) scale(0.9);
+  opacity: 0;
+  transition: all 0.35s var(--ease-spring);
+  pointer-events: auto;
+}
+
+.toast span {
+  color: var(--text-primary);
+}
+
+.toast.active {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.toast-icon {
+  color: var(--accent-cyan);
+  font-size: 0.95rem;
+}
+
+/* Light Theme Explicit Toast Overrides */
+[data-theme="light"] .toast {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid var(--accent-purple) !important;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.14), 0 0 25px rgba(124, 58, 237, 0.2) !important;
+}
+
+[data-theme="light"] .toast span {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .toast .toast-icon {
+  color: #7c3aed !important;
+}

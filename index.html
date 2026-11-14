@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <title>Alex Vance — Senior Creative Technologist & Full-Stack Architect</title>
+  <meta name="description" content="Portfolio of Alex Vance. Engineering high-performance web systems, immersive 3D experiences, and intelligent human-computer interfaces.">
+  <meta name="keywords" content="Creative Technologist, Full-Stack Developer, WebGL, Three.js, JavaScript, TypeScript, Software Engineer, Portfolio">
+  <meta name="author" content="Alex Vance">
+  <meta name="theme-color" content="#07080c">
+
+  <!-- OpenGraph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alex Vance — Creative Technologist & Full-Stack Architect">
+  <meta property="og:description" content="Award-winning interactive systems, WebGL graphics, and resilient distributed platforms.">
+  <meta property="og:image" content="assets/og-image.jpg">
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Background Interactive Canvas & Grid -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-grid"></div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div id="custom-cursor-dot"></div>
+  <div id="custom-cursor-ring"></div>
+
+  <!-- ==========================================================================
+       NAVIGATION HEADER
+       ========================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand" aria-label="Alex Vance Home">
+        <div class="nav-logo-symbol">AV</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">ALEX VANCE</span>
+          <span class="nav-logo-status">
+            <span class="status-beacon"></span>
+            AVAILABLE FOR Q1/Q2
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#projects" class="nav-link">Work</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Journey</a></li>
+          <li><a href="#lab" class="nav-link">Creative Lab</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Command Palette Trigger Badge -->
+        <button class="cmd-badge" id="cmd-trigger-nav" title="Open Command Palette (Ctrl+K)">
+          <span>Search</span>
+          <span class="cmd-key">⌘K</span>
+        </button>
+
+        <!-- Sound FX Toggle -->
+        <button class="btn-icon" id="sound-toggle-nav" aria-label="Toggle Sound Effects" title="Toggle Web Audio Synthesizer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="btn-icon" id="theme-toggle-nav" aria-label="Cycle Themes" title="Switch Theme (Dark, Cyber, Matrix, Light)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-content">
+        <!-- Telemetry Pill -->
+        <div class="hero-telemetry reveal-on-scroll">
+          <div class="telemetry-item">
+            <span class="status-beacon"></span>
+            <span>SYSTEM OPERATIONAL</span>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="telemetry-clock">00:00:00 JST</span>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-item">
+            <span>PING: <strong style="color:var(--accent-emerald)">24ms</strong></span>
+          </div>
+        </div>
+
+        <!-- Kinetic Title -->
+        <h1 class="hero-title reveal-on-scroll delay-100">
+          <span class="gradient-text">ALEX VANCE</span>
+          <span class="title-accent">
+            ARCHITECTING THE
+            <span class="hero-scramble-wrapper">
+              <span id="hero-scramble-text">Creative Technologist</span>
+            </span>
+          </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-description reveal-on-scroll delay-200">
+          Bridging creative direction, high-performance web architecture, and interactive 3D digital experiences. Transforming complex problems into elegant, tactile software.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-actions reveal-on-scroll delay-300">
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore Flagship Work</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <span>Initiate Contact</span>
+          </a>
+          <button class="btn btn-secondary" onclick="terminalInstance && terminalInstance.toggle(true)" title="Launch Interactive Terminal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span>Launch CLI</span>
+          </button>
+        </div>
+
+        <!-- Metric Counter Cards -->
+        <div class="hero-stats-row reveal-on-scroll delay-400">
+          <div class="hero-stat-card">
+            <div class="hero-stat-number gradient-accent">7+</div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-number gradient-accent">48+</div>
+            <div class="hero-stat-label">Projects Shipped</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-number gradient-accent">99.99%</div>
+            <div class="hero-stat-label">Production SLA</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-number gradient-accent">1.4M+</div>
+            <div class="hero-stat-label">Users Impacted</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT SECTION (INTERACTIVE BENTO GRID)
+         ========================================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">
+            <span class="dot"></span>
+            <span>01 // VISION & ARCHITECTURE</span>
+          </div>
+          <h2 class="section-title">The Craft Behind The Code</h2>
+          <p class="section-subtitle">
+            Obsessed with zero-latency interfaces, mathematical beauty, and distributed systems that scale effortlessly.
+          </p>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="bento-grid">
+          <!-- Bento 1: Core Bio -->
+          <div class="glass-panel bento-card bento-bio reveal-on-scroll">
+            <div>
+              <div class="bento-header">
+                <span class="badge badge-featured">CORE PHILOSOPHY</span>
+                <span class="mono" style="font-size:0.8rem;color:var(--text-muted)">EST. 2018</span>
+              </div>
+              <h3 class="bento-title" style="margin-bottom:1rem;font-size:1.6rem">
+                Obsessed with Craft & Performance
+              </h3>
+              <p class="bento-bio-text">
+                I operate at the intersection of creative artistry and hardcore software engineering. With over seven years in the trenches, I architect web applications that feel instantaneous, look visually breathtaking, and withstand intense production traffic without flinching.
+              </p>
+            </div>
+            <div class="bento-bio-highlights">
+              <span class="badge badge-success">✓ Zero-Framework Bloat Mindset</span>
+              <span class="badge">✓ WebGL 60 FPS Standards</span>
+              <span class="badge">✓ Human-Centric Microphysics</span>
+            </div>
+          </div>
+
+          <!-- Bento 2: Tech Stack Galaxy -->
+          <div class="glass-panel bento-card bento-stack reveal-on-scroll delay-100">
+            <div>
+              <div class="bento-header">
+                <span class="badge">ACTIVE ARSENAL</span>
+                <span class="status-beacon"></span>
+              </div>
+              <h3 class="bento-title">Tech Stack</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:0.4rem">
+                Hand-picked tools chosen for reliability, developer ergonomics, and raw speed.
+              </p>
+            </div>
+            <div class="stack-cloud">
+              <span class="stack-tag">TypeScript</span>
+              <span class="stack-tag">WebGL / GLSL</span>
+              <span class="stack-tag">Three.js</span>
+              <span class="stack-tag">React / Next.js</span>
+              <span class="stack-tag">Node.js</span>
+              <span class="stack-tag">Rust</span>
+              <span class="stack-tag">Web Audio API</span>
+              <span class="stack-tag">Docker</span>
+              <span class="stack-tag">GraphQL</span>
+              <span class="stack-tag">PostgreSQL</span>
+            </div>
+          </div>
+
+          <!-- Bento 3: Timezone Dial -->
+          <div class="glass-panel bento-card bento-clock reveal-on-scroll delay-200">
+            <div class="bento-header">
+              <span class="badge">LOCATION & PING</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--accent-cyan)">UTC+9</span>
+            </div>
+            <div class="timezone-dial">
+              <div class="radar-circle">
+                <div class="radar-sweep"></div>
+                <div class="radar-dot"></div>
+              </div>
+              <div class="dial-time" id="dial-time">00:00:00</div>
+              <div class="dial-zone">Tokyo & Worldwide Async</div>
+            </div>
+          </div>
+
+          <!-- Bento 4: Live Audio Focus -->
+          <div class="glass-panel bento-card bento-music reveal-on-scroll delay-300">
+            <div class="bento-header">
+              <span class="badge">FOCUS MODE</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--accent-emerald)">ACTIVE</span>
+            </div>
+            <div class="now-playing-info">
+              <span class="track-title">Cybernetic Ambient Vol. 4</span>
+              <span class="track-artist">Subharmonic Frequencies</span>
+            </div>
+            <div class="equalizer-wrapper">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+            <span class="mono" style="font-size:0.75rem;color:var(--text-muted)">State: Deep Coding Flow</span>
+          </div>
+
+          <!-- Bento 5: Code Craft -->
+          <div class="glass-panel bento-card bento-code reveal-on-scroll delay-400">
+            <div class="bento-header">
+              <span class="badge">MANIFESTO.TS</span>
+            </div>
+            <div class="snippet-box">
+              <span class="syntax-keyword">const</span> <span class="syntax-func">craft</span> = {<br>
+              &nbsp;&nbsp;<span class="syntax-prop">latency</span>: <span class="syntax-string">"sub-16ms"</span>,<br>
+              &nbsp;&nbsp;<span class="syntax-prop">aesthetics</span>: <span class="syntax-string">"uncompromising"</span>,<br>
+              &nbsp;&nbsp;<span class="syntax-prop">accessibility</span>: <span class="syntax-string">"universal"</span>,<br>
+              &nbsp;&nbsp;<span class="syntax-prop">ship</span>: () =&gt; <span class="syntax-func">deliverExcellence</span>()<br>
+              };
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PROJECTS SECTION
+         ========================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">
+            <span class="dot"></span>
+            <span>02 // FLAGSHIP SYSTEMS</span>
+          </div>
+          <h2 class="section-title">Engineered for Impact</h2>
+          <p class="section-subtitle">
+            A curated selection of high-concurrency architectures, WebGL graphics engines, and creative tools.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="projects-filter-bar reveal-on-scroll">
+          <button class="filter-btn active" data-filter="all">All Systems (6)</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-filter="ai-webgl">AI & WebGL</button>
+          <button class="filter-btn" data-filter="creative">Creative Tools</button>
+        </div>
+
+        <!-- Dynamic Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated by main.js from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SKILLS MATRIX & SYNERGY SIMULATOR
+         ========================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">
+            <span class="dot"></span>
+            <span>03 // COMPETENCIES & MATRIX</span>
+          </div>
+          <h2 class="section-title">Full-Spectrum Technical Arsenal</h2>
+          <p class="section-subtitle">
+            Deep-tier proficiency across client-side physics, server orchestration, and digital DSP.
+          </p>
+        </div>
+
+        <div class="skills-wrapper">
+          <!-- Left: Skill Meters -->
+          <div class="glass-panel" style="padding:2.25rem;">
+            <div class="skills-category-tabs">
+              <button class="skill-tab-btn active" data-cat="frontend">Frontend Architecture</button>
+              <button class="skill-tab-btn" data-cat="backend">Backend & Distributed</button>
+              <button class="skill-tab-btn" data-cat="creative">Creative & DSP</button>
+            </div>
+            <div class="skills-meter-list" id="skills-meter-list">
+              <!-- Populated by main.js -->
+            </div>
+          </div>
+
+          <!-- Right: Skill Synergy Simulator -->
+          <div class="synergy-card">
+            <div class="bento-header" style="margin-bottom:0.75rem;">
+              <span class="badge badge-featured">INTERACTIVE PLAYGROUND</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--accent-cyan)">SIMULATOR</span>
+            </div>
+            <h3 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:0.5rem">
+              Skill Synergy Engine
+            </h3>
+            <p class="synergy-instruction">
+              Select 2 or more skills below to discover how they compound into mission-critical systems:
+            </p>
+
+            <div class="synergy-chips">
+              <span class="synergy-chip selected">Three.js</span>
+              <span class="synergy-chip selected">Web Audio API</span>
+              <span class="synergy-chip">TypeScript</span>
+              <span class="synergy-chip">Rust</span>
+              <span class="synergy-chip">WebGL</span>
+              <span class="synergy-chip">CSS Animations</span>
+              <span class="synergy-chip">Web Workers</span>
+              <span class="synergy-chip">Canvas 2D</span>
+            </div>
+
+            <div class="synergy-output-panel">
+              <h4 class="synergy-output-title" id="synergy-output-title">Audio-Reactive 3D Worlds</h4>
+              <p class="synergy-output-desc" id="synergy-output-desc">
+                Generates reactive geometric meshes that pulse, deform, and ripple in harmonic synchrony with browser audio frequencies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CAREER TIMELINE
+         ========================================================================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">
+            <span class="dot"></span>
+            <span>04 // CAREER JOURNEY</span>
+          </div>
+          <h2 class="section-title">Milestones & Proven Impact</h2>
+          <p class="section-subtitle">
+            A track record of shipping zero-downtime platforms and world-class digital experiences.
+          </p>
+        </div>
+
+        <div class="timeline-container" id="timeline">
+          <div class="timeline-laser-rail"></div>
+          <div class="timeline-laser-active" id="timeline-laser-active"></div>
+          <div id="timeline-items">
+            <!-- Populated dynamically by main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CREATIVE LAB EXPERIMENTS
+         ========================================================================== -->
+    <section id="lab">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">
+            <span class="dot"></span>
+            <span>05 // EXPERIMENTAL LAB</span>
+          </div>
+          <h2 class="section-title">Interactive Digital Sandbox</h2>
+          <p class="section-subtitle">
+            Real-time algorithmic graphics, physics, and synthetic audio experiments rendered live.
+          </p>
+        </div>
+
+        <div class="lab-card reveal-on-scroll">
+          <!-- Experiment Tabs -->
+          <div class="lab-tabs">
+            <button class="lab-tab active" data-exp="gravity">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="12" cy="12" r="8"></circle>
+              </svg>
+              <span>Gravity Well (Particles)</span>
+            </button>
+            <button class="lab-tab" data-exp="audio">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h5l3 9 4-18 3 9h5"></path>
+              </svg>
+              <span>Audio Waveform Synthesizer</span>
+            </button>
+            <button class="lab-tab" data-exp="generative">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              </svg>
+              <span>Generative Cyber Geometry</span>
+            </button>
+          </div>
+
+          <!-- Canvas Frame -->
+          <div class="lab-canvas-container">
+            <canvas id="lab-canvas"></canvas>
+            <div class="lab-overlay-instructions" id="lab-instructions">
+              Click and drag to spawn dynamic gravity wells that pull particles into orbit
+            </div>
+          </div>
+
+          <!-- Controls Bar -->
+          <div class="lab-controls-bar">
+            <div class="lab-param-group">
+              <span class="lab-param-label" id="lab-label-a">Particle Speed</span>
+              <input type="range" class="lab-slider" id="lab-slider-a" min="10" max="100" value="50">
+            </div>
+            <div class="lab-param-group">
+              <span class="lab-param-label" id="lab-label-b">Gravity Strength</span>
+              <input type="range" class="lab-slider" id="lab-slider-b" min="10" max="100" value="65">
+            </div>
+            <div class="mono" style="font-size:0.75rem;color:var(--text-muted)">
+              Engine: HTML5 Canvas 2D + Web Audio API
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         TESTIMONIALS MARQUEE
+         ========================================================================== -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">
+            <span class="dot"></span>
+            <span>06 // ENDORSEMENTS</span>
+          </div>
+          <h2 class="section-title">Trusted by Engineering Leaders</h2>
+          <p class="section-subtitle">
+            Unfiltered feedback from CTOs, VPs of Engineering, and design directors.
+          </p>
+        </div>
+
+        <div class="marquee-wrapper">
+          <div class="marquee-track" id="marquee-track">
+            <!-- Populated by main.js from config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CONTACT SECTION
+         ========================================================================== -->
+    <section id="contact">
+      <div class="container contact-container">
+        <!-- Info Column -->
+        <div class="contact-info-card reveal-on-scroll">
+          <div>
+            <div class="section-tag">
+              <span class="dot"></span>
+              <span>07 // TRANSMISSION</span>
+            </div>
+            <h2 class="contact-highlight-title">
+              Let's Build Something <span class="gradient-text">Extraordinary</span>
+            </h2>
+            <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.7;margin-top:1rem">
+              Have an ambitious project, need a technical advisor, or looking for a Lead Architect? My inbox is always open.
+            </p>
+          </div>
+
+          <div class="contact-channel-list">
+            <a href="mailto:alex.vance@craft.dev" class="contact-channel-item" id="copy-email-btn">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-channel-meta">
+                <span class="contact-channel-label">Direct Email</span>
+                <span class="contact-channel-val">alex.vance@craft.dev</span>
+              </div>
+            </a>
+
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-channel-item">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </div>
+              <div class="contact-channel-meta">
+                <span class="contact-channel-label">Source Code</span>
+                <span class="contact-channel-val">github.com/alexvance</span>
+              </div>
+            </a>
+
+            <div class="contact-channel-item" id="copy-discord-btn" style="cursor:pointer">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M8 12h.01M16 12h.01M9 16c1.5 1 4.5 1 6 0"></path>
+                </svg>
+              </div>
+              <div class="contact-channel-meta">
+                <span class="contact-channel-label">Discord</span>
+                <span class="contact-channel-val">alexvance#0001 (Click to Copy)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Form Column -->
+        <div class="glass-panel contact-form-card reveal-on-scroll delay-100">
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">YOUR NAME / ORGANIZATION</label>
+              <input type="text" id="contact-name" class="form-input" placeholder="e.g. Satoshi Nakamoto" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">EMAIL ADDRESS</label>
+              <input type="email" id="contact-email" class="form-input" placeholder="satoshi@domain.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">PROJECT SCOPE & OBJECTIVE</label>
+              <textarea id="contact-message" class="form-textarea" placeholder="Tell me about your vision, timeline, and architecture requirements..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem">
+              <span>Transmit Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem">ALEX VANCE</div>
+        <p class="footer-copy">© 2026 Alex Vance. All rights reserved.</p>
+        <p class="footer-made-with">Crafted with Vanilla HTML5, CSS3 & JavaScript — 0% Framework Overhead.</p>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+          </svg>
+        </a>
+        <a href="#hero" class="btn-icon" aria-label="Back to Top" title="Back to Top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       FLOATING macOS-STYLE DOCK
+       ========================================================================== -->
+  <nav class="floating-dock" aria-label="Quick Access Dock">
+    <a href="#hero" class="dock-item" aria-label="Top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      <span class="dock-tooltip">Top</span>
+    </a>
+
+    <a href="#about" class="dock-item" aria-label="About">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span class="dock-tooltip">About</span>
+    </a>
+
+    <a href="#projects" class="dock-item" aria-label="Projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+      <span class="dock-tooltip">Work</span>
+    </a>
+
+    <a href="#skills" class="dock-item" aria-label="Skills">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+      <span class="dock-tooltip">Skills</span>
+    </a>
+
+    <a href="#lab" class="dock-item" aria-label="Creative Lab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2v14a6 6 0 0 0 12 0V2"></path>
+        <line x1="6" y1="6" x2="18" y2="6"></line>
+      </svg>
+      <span class="dock-tooltip">Lab</span>
+    </a>
+
+    <a href="#contact" class="dock-item" aria-label="Contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="dock-tooltip">Contact</span>
+    </a>
+
+    <div class="dock-divider"></div>
+
+    <!-- Terminal Trigger in Dock -->
+    <button class="dock-item" id="terminal-trigger-dock" aria-label="CLI Terminal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="4 17 10 11 4 5"></polyline>
+        <line x1="12" y1="19" x2="20" y2="19"></line>
+      </svg>
+      <span class="dock-tooltip">CLI Terminal</span>
+    </button>
+
+    <!-- Sound Toggle in Dock -->
+    <button class="dock-item" id="sound-toggle-dock" aria-label="Sound FX">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span class="dock-tooltip">Sound FX</span>
+    </button>
+
+    <!-- Theme Toggle in Dock -->
+    <button class="dock-item" id="theme-toggle-dock" aria-label="Themes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"></circle>
+      </svg>
+      <span class="dock-tooltip">Theme</span>
+    </button>
+  </nav>
+
+  <!-- ==========================================================================
+       INTEGRATED CYBER DEV TERMINAL MODAL
+       ========================================================================== -->
+  <div class="terminal-modal hidden" id="terminal-modal">
+    <div class="terminal-header">
+      <div class="terminal-traffic-lights">
+        <span class="traffic-light traffic-close" title="Close"></span>
+        <span class="traffic-light traffic-min" title="Minimize"></span>
+        <span class="traffic-light traffic-max" title="Maximize"></span>
+      </div>
+      <span class="terminal-title">craft_os — bash — 80x24</span>
+      <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-cyan)">CLI</span>
+    </div>
+
+    <div class="terminal-body" id="terminal-body">
+      <!-- Output stream is populated by terminal.js -->
+    </div>
+
+    <div style="padding:0 1rem 0.75rem;">
+      <div class="terminal-input-row">
+        <span class="terminal-prompt">visitor@alex-vance:~$</span>
+        <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       COMMAND PALETTE MODAL (CTRL+K)
+       ========================================================================== -->
+  <div class="cmd-modal-backdrop" id="cmd-palette-backdrop">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrapper">
+        <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off">
+        <span class="cmd-close-esc">ESC</span>
+      </div>
+      <ul class="cmd-results-list" id="cmd-results-list">
+        <!-- Populated by command-palette.js -->
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PROJECT DETAIL DEEP-DIVE MODAL
+       ========================================================================== -->
+  <div class="project-modal-backdrop" id="project-modal-backdrop">
+    <div class="project-modal">
+      <button class="project-modal-close" id="project-modal-close" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="project-modal-body">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+          <span class="badge badge-featured" id="modal-project-badge">Featured</span>
+          <span class="badge" id="modal-project-category">Full-Stack</span>
+        </div>
+
+        <h2 style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;margin-bottom:1.25rem" id="modal-project-title">
+          Project Title
+        </h2>
+
+        <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.7;margin-bottom:2rem" id="modal-project-desc">
+          Full detailed description of the architecture and outcomes.
+        </p>
+
+        <h3 style="font-family:var(--font-mono);font-size:0.85rem;color:var(--accent-cyan);text-transform:uppercase;margin-bottom:0.75rem;letter-spacing:0.1em">
+          Architecture & Engineering Highlights
+        </h3>
+        <ul style="list-style:none;margin-bottom:2rem;font-size:0.95rem;line-height:1.6;" id="modal-project-arch">
+        </ul>
+
+        <h3 style="font-family:var(--font-mono);font-size:0.85rem;color:var(--accent-purple);text-transform:uppercase;margin-bottom:0.75rem;letter-spacing:0.1em">
+          Key Performance Metrics
+        </h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2.5rem;" id="modal-project-metrics">
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modal-live-link">
+            <span>Launch Live Preview</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="modal-github-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            <span>GitHub Repository</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/config.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/tilt.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/command-palette.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
