@@ -184,7 +184,8 @@ class PortfolioApp {
 
     filtered.forEach((p, index) => {
       const card = document.createElement('div');
-      card.className = `project-card reveal-on-scroll delay-${(index % 3 + 1) * 100}`;
+      // Snappy immediate reveal so filter switches are instantaneous
+      card.className = 'project-card reveal-on-scroll is-revealed';
       card.dataset.projectId = p.id;
 
       // Generative dynamic preview canvas texture
@@ -229,9 +230,6 @@ class PortfolioApp {
 
       grid.appendChild(card);
     });
-
-    // Re-trigger scroll reveal
-    this.setupScrollReveal();
   }
 
   setupProjectFilters() {
@@ -492,47 +490,62 @@ class PortfolioApp {
     }
   }
 
-  // 10. Dynamic Glowing Laser Timeline
+  // 10. Dynamic Glowing Laser Timeline & Scroll Spy (Unified 60fps RAF Throttle)
   setupLaserTimeline() {
-    const timeline = document.getElementById('timeline');
-    const laserActive = document.getElementById('timeline-laser-active');
-    if (!timeline || !laserActive) return;
-
-    window.addEventListener('scroll', () => {
-      const rect = timeline.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-
-      if (rect.top < windowHeight && rect.bottom > 0) {
-        const scrolled = (windowHeight - rect.top) / (rect.height + windowHeight * 0.5);
-        const pct = Math.min(Math.max(scrolled * 100, 0), 100);
-        laserActive.style.height = `${pct}%`;
-      }
-    });
+    // Handled in setupScrollSpy for zero layout thrashing
   }
 
-  // 11. Scroll Spy & Navbar Blur
+  // 11. High-Performance Scroll Handler (Zero Reflow on Scroll)
   setupScrollSpy() {
     const navbar = document.querySelector('.navbar');
     const dockItems = document.querySelectorAll('.dock-item');
-    const sections = document.querySelectorAll('section[id]');
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+    const timeline = document.getElementById('timeline');
+    const laserActive = document.getElementById('timeline-laser-active');
 
-    window.addEventListener('scroll', () => {
-      // Navbar blur
-      if (window.scrollY > 40) {
+    let isTicking = false;
+    let cachedTimelineTop = 0;
+    let cachedTimelineHeight = 0;
+
+    const measureTimeline = () => {
+      if (timeline) {
+        const rect = timeline.getBoundingClientRect();
+        cachedTimelineTop = rect.top + window.scrollY;
+        cachedTimelineHeight = timeline.offsetHeight;
+      }
+    };
+    measureTimeline();
+    window.addEventListener('resize', measureTimeline, { passive: true });
+
+    const onScroll = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+
+      // 1. Navbar blur
+      if (scrollY > 30) {
         navbar.classList.add('scrolled');
       } else {
         navbar.classList.remove('scrolled');
       }
 
-      // Active section in dock
-      let currentSection = '';
-      sections.forEach(section => {
-        const top = section.offsetTop - 200;
-        const height = section.offsetHeight;
-        if (window.scrollY >= top && window.scrollY < top + height) {
-          currentSection = section.getAttribute('id');
+      // 2. Timeline laser fill (cached metrics, zero layout reflow!)
+      if (laserActive && cachedTimelineHeight > 0) {
+        const topDiff = scrollY + windowHeight - cachedTimelineTop;
+        if (topDiff > 0 && topDiff < cachedTimelineHeight + windowHeight) {
+          const pct = Math.min(Math.max((topDiff / (cachedTimelineHeight + windowHeight * 0.35)) * 100, 0), 100);
+          laserActive.style.height = `${pct}%`;
         }
-      });
+      }
+
+      // 3. Active dock section
+      let currentSection = '';
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const sec = sections[i];
+        if (scrollY >= sec.offsetTop - 240) {
+          currentSection = sec.id;
+          break;
+        }
+      }
 
       dockItems.forEach(item => {
         if (item.getAttribute('href') === `#${currentSection}`) {
@@ -541,31 +554,40 @@ class PortfolioApp {
           item.classList.remove('active');
         }
       });
-    });
+
+      isTicking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!isTicking) {
+        isTicking = true;
+        requestAnimationFrame(onScroll);
+      }
+    }, { passive: true });
   }
 
-  // 12. Scroll Reveal Animations
+  // 12. Instant & Snappy Scroll Reveal Animations
   setupScrollReveal() {
     const reveals = document.querySelectorAll('.reveal-on-scroll');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target); // Unobserve to release memory
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
 
     reveals.forEach(el => observer.observe(el));
 
-    // Fallback safeguard for immediate viewport elements
-    setTimeout(() => {
-      reveals.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) {
-          el.classList.add('is-revealed');
-        }
-      });
-    }, 200);
+    // Immediately reveal everything in or near the viewport on load
+    const vh = window.innerHeight;
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh + 100) {
+        el.classList.add('is-revealed');
+      }
+    });
   }
 
   // 13. Tooltip for Dock

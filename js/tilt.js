@@ -1,46 +1,80 @@
 /* ==========================================================================
-   3D PERSPECTIVE TILT & SPOTLIGHT GLOW
-   Card tilt physics with dynamic mouse spotlight
+   3D PERSPECTIVE TILT & SPOTLIGHT GLOW (ZERO-LAYOUT-THRASHING)
+   Smooth 60fps card tilt with cached geometry and RAF throttling
    ========================================================================== */
 
 class CardTilt {
   constructor() {
+    this.activeCard = null;
+    this.cachedRect = null;
+    this.rafPending = false;
+    this.mouseX = 0;
+    this.mouseY = 0;
     this.init();
   }
 
   init() {
-    // Only enable on desktop/non-touch
     if (window.matchMedia('(hover: none) or (pointer: coarse)').matches) {
       return;
     }
 
+    document.addEventListener('mouseover', (e) => {
+      const card = e.target.closest('.project-card');
+      if (card && card !== this.activeCard) {
+        this.activeCard = card;
+        // Cache rect ONCE on enter to eliminate layout thrashing
+        this.cachedRect = card.getBoundingClientRect();
+      }
+    }, { passive: true });
+
     document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.project-card, .bento-card, .timeline-card');
-      if (!card) return;
+      if (!this.activeCard || !this.cachedRect) return;
 
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      this.mouseX = e.clientX;
+      this.mouseY = e.clientY;
 
-      // Update spotlight position
-      card.style.setProperty('--spotlight-x', `${x}px`);
-      card.style.setProperty('--spotlight-y', `${y}px`);
-
-      // Compute tilt
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -7;
-      const rotateY = ((x - centerX) / centerX) * 7;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-    });
+      if (!this.rafPending) {
+        this.rafPending = true;
+        requestAnimationFrame(() => this.updateTilt());
+      }
+    }, { passive: true });
 
     document.addEventListener('mouseout', (e) => {
-      const card = e.target.closest('.project-card, .bento-card, .timeline-card');
-      if (!card) return;
+      if (!this.activeCard) return;
+      const related = e.relatedTarget;
+      if (!related || !this.activeCard.contains(related)) {
+        this.activeCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        this.activeCard = null;
+        this.cachedRect = null;
+      }
+    }, { passive: true });
+  }
 
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-    });
+  updateTilt() {
+    this.rafPending = false;
+    if (!this.activeCard || !this.cachedRect) return;
+
+    const rect = this.cachedRect;
+    const x = this.mouseX - rect.left;
+    const y = this.mouseY - rect.top;
+
+    // Constrain check
+    if (x < 0 || x > rect.width || y < 0 || y > rect.height) {
+      this.activeCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      this.activeCard = null;
+      this.cachedRect = null;
+      return;
+    }
+
+    this.activeCard.style.setProperty('--spotlight-x', `${x}px`);
+    this.activeCard.style.setProperty('--spotlight-y', `${y}px`);
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -5;
+    const rotateY = ((x - centerX) / centerX) * 5;
+
+    this.activeCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
   }
 }
 

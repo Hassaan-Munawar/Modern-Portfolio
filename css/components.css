@@ -276,12 +276,12 @@
 
 .hero-stat-card {
   background: var(--bg-card);
-  backdrop-filter: var(--blur-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.25rem 1rem;
   text-align: center;
-  transition: all var(--transition-normal);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transform: translateZ(0);
 }
 
 .hero-stat-card:hover {
@@ -567,13 +567,15 @@
   position: relative;
   border-radius: var(--radius-xl);
   background: var(--bg-card);
-  backdrop-filter: var(--blur-card);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  transition: transform 0.4s var(--ease-smooth), border-color 0.3s, box-shadow 0.4s;
+  transition: transform 0.25s var(--ease-smooth), border-color 0.2s, box-shadow 0.25s;
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: content;
 }
 
 /* Spotlight cursor glow overlay */
@@ -967,10 +969,10 @@
   flex: 1;
   padding: 2rem;
   background: var(--bg-card);
-  backdrop-filter: var(--blur-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  transition: all var(--transition-normal);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transform: translateZ(0);
 }
 
 .timeline-card:hover {
@@ -1161,13 +1163,13 @@
   width: 380px;
   padding: 1.75rem;
   background: var(--bg-card);
-  backdrop-filter: var(--blur-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.25rem;
+  transform: translateZ(0);
 }
 
 .testimonial-stars {
@@ -1392,7 +1394,8 @@
   position: fixed;
   bottom: 1.5rem;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform;
   z-index: var(--z-dock);
   display: flex;
   align-items: center;

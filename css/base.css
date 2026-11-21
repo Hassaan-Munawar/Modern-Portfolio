@@ -63,6 +63,7 @@ body {
   z-index: var(--z-canvas);
   pointer-events: none;
   opacity: 0.85;
+  transform: translateZ(0);
 }
 
 /* Ambient Grain / Grid Overlay */
@@ -173,9 +174,10 @@ section {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  transition: all var(--transition-normal);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
   position: relative;
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 .glass-panel:hover {
@@ -197,6 +199,7 @@ section {
   transform: translate(-50%, -50%);
   transition: width 0.2s, height 0.2s, background-color 0.2s;
   box-shadow: 0 0 10px var(--accent-cyan);
+  will-change: transform;
 }
 
 #custom-cursor-ring {
@@ -213,8 +216,8 @@ section {
   transition: width 0.25s var(--ease-spring), 
               height 0.25s var(--ease-spring), 
               border-color 0.2s, 
-              background-color 0.2s, 
-              transform 0.1s linear;
+              background-color 0.2s;
+  will-change: transform;
 }
 
 body.cursor-hover #custom-cursor-ring {

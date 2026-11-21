@@ -7,7 +7,7 @@
 ## ✨ Unique Features & Highlights
 
 ### 1. 🌌 Interactive Multi-Mode Background Canvas (`js/canvas.js`)
-- **Nebula Constellation Mode**: 110 dynamic luminous particles with spatial mesh connections, gravitational repulsion, and click shockwave pulses.
+- **Nebula Constellation Mode**: Lightweight 42 dynamic luminous particles with single-stroke batch rendering, spatial mesh connections, gravitational repulsion, and click shockwave pulses.
 - **Cyber Matrix Rain Mode**: Authentic phosphor falling code streams.
 - **Warp Speed Starfield Mode**: Hyperspace 3D starfield simulation.
 - Automatically throttled when tab is inactive to preserve 0% idle CPU.

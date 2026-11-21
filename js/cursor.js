@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FLUID MAGNETIC CUSTOM CURSOR
-   Awwwards-grade cursor with smooth lerping, magnetic attraction & states
+   FLUID MAGNETIC CUSTOM CURSOR (HIGH-EFFICIENCY)
+   Hardware-accelerated with sleep state when idle & cached magnetic bounds
    ========================================================================== */
 
 class CustomCursor {
@@ -10,7 +10,6 @@ class CustomCursor {
 
     if (!this.dot || !this.ring) return;
 
-    // Check if hover is supported (skip on touch devices)
     if (window.matchMedia('(hover: none) or (pointer: coarse)').matches) {
       return;
     }
@@ -19,6 +18,8 @@ class CustomCursor {
     this.ringPos = { x: -100, y: -100 };
     this.targetPos = { x: -100, y: -100 };
     this.magneticElement = null;
+    this.magneticRect = null;
+    this.isRendering = false;
 
     this.init();
   }
@@ -28,32 +29,35 @@ class CustomCursor {
       this.mouse.x = e.clientX;
       this.mouse.y = e.clientY;
 
-      // Update dot immediately centered on cursor
-      this.dot.style.transform = `translate(${this.mouse.x}px, ${this.mouse.y}px) translate(-50%, -50%)`;
+      // Update dot directly with translate3d (GPU composite)
+      this.dot.style.transform = `translate3d(${this.mouse.x}px, ${this.mouse.y}px, 0) translate(-50%, -50%)`;
 
-      // If over a magnetic element, pull target
-      if (this.magneticElement) {
-        const rect = this.magneticElement.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        this.targetPos.x = centerX + (this.mouse.x - centerX) * 0.25;
-        this.targetPos.y = centerY + (this.mouse.y - centerY) * 0.25;
+      if (this.magneticElement && this.magneticRect) {
+        const centerX = this.magneticRect.left + this.magneticRect.width / 2;
+        const centerY = this.magneticRect.top + this.magneticRect.height / 2;
+        this.targetPos.x = centerX + (this.mouse.x - centerX) * 0.2;
+        this.targetPos.y = centerY + (this.mouse.y - centerY) * 0.2;
       } else {
         this.targetPos.x = this.mouse.x;
         this.targetPos.y = this.mouse.y;
       }
-    });
+
+      // Wake up render loop if asleep
+      if (!this.isRendering) {
+        this.isRendering = true;
+        requestAnimationFrame(() => this.render());
+      }
+    }, { passive: true });
 
     window.addEventListener('mousedown', () => {
       document.body.classList.add('cursor-active');
       SoundFX.playClick();
-    });
+    }, { passive: true });
 
     window.addEventListener('mouseup', () => {
       document.body.classList.remove('cursor-active');
-    });
+    }, { passive: true });
 
-    // Delegate hover listeners for interactive elements
     document.addEventListener('mouseover', (e) => {
       const interactive = e.target.closest('a, button, input, textarea, .filter-btn, .cmd-item, .dock-item, .stack-tag, .synergy-chip');
       const projectCard = e.target.closest('.project-card');
@@ -69,8 +73,9 @@ class CustomCursor {
 
       if (magnetic) {
         this.magneticElement = magnetic;
+        this.magneticRect = magnetic.getBoundingClientRect(); // Cache ONCE on enter
       }
-    });
+    }, { passive: true });
 
     document.addEventListener('mouseout', (e) => {
       const interactive = e.target.closest('a, button, input, textarea, .filter-btn, .cmd-item, .dock-item, .stack-tag, .synergy-chip');
@@ -87,20 +92,34 @@ class CustomCursor {
 
       if (magnetic) {
         this.magneticElement = null;
+        this.magneticRect = null;
       }
-    });
+    }, { passive: true });
 
-    // Start RAF render loop
+    this.isRendering = true;
     this.render();
   }
 
   render() {
-    // Lerp smoothing (ease factor 0.16)
-    this.ringPos.x += (this.targetPos.x - this.ringPos.x) * 0.16;
-    this.ringPos.y += (this.targetPos.y - this.ringPos.y) * 0.16;
+    const dx = this.targetPos.x - this.ringPos.x;
+    const dy = this.targetPos.y - this.ringPos.y;
+
+    // Sleep when position has settled
+    if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
+      this.ringPos.x = this.targetPos.x;
+      this.ringPos.y = this.targetPos.y;
+      if (this.ring) {
+        this.ring.style.transform = `translate3d(${this.ringPos.x}px, ${this.ringPos.y}px, 0) translate(-50%, -50%)`;
+      }
+      this.isRendering = false;
+      return;
+    }
+
+    this.ringPos.x += dx * 0.22;
+    this.ringPos.y += dy * 0.22;
 
     if (this.ring) {
-      this.ring.style.transform = `translate(${this.ringPos.x}px, ${this.ringPos.y}px) translate(-50%, -50%)`;
+      this.ring.style.transform = `translate3d(${this.ringPos.x}px, ${this.ringPos.y}px, 0) translate(-50%, -50%)`;
     }
 
     requestAnimationFrame(() => this.render());
